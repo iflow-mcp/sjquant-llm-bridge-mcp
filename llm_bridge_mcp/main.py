@@ -3,7 +3,6 @@ from pydantic import BaseModel, Field
 from mcp.server.fastmcp import FastMCP
 
 from pydantic_ai import Agent
-from pydantic_ai.models import KnownModelName
 from pydantic_ai.usage import Usage
 
 
@@ -25,9 +24,9 @@ class LLMResponse(BaseModel):
 @mcp.tool()
 async def run_llm(
     prompt: str,
-    model_name: KnownModelName = Field(
+    model_name: str = Field(
         default="openai:gpt-4o-mini",
-        description=f"Specific model name. Available models: {', '.join(KnownModelName.__args__)}",
+        description="Specific model name (e.g., openai:gpt-4o-mini, anthropic:claude-3-5-sonnet)",
     ),
     temperature: float = Field(
         default=0.7,
